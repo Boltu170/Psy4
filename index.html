@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developmental Psychology - Interactive Slides</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+    body {
+        font-family: 'Source Sans 3', sans-serif;
+        background: linear-gradient(135deg, #8b7355 0%, #a0826d 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .slide-container {
+        width: 100%;
+        max-width: 1100px;
+        background: #faf8f5;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 50px 60px;
+        animation: slideIn 0.6s ease-out;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .slide { display: none; }
+    .slide.active { display: block; }
+    
+    h1 {
+        font-family: 'Lora', serif;
+        color: #6b4423;
+        font-size: 2.3em;
+        margin-bottom: 20px;
+        border-bottom: 4px solid #8b7355;
+        padding-bottom: 15px;
+    }
+    
+    .concept, .plain-english, .example {
+        padding: 25px;
+        margin: 25px 0;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    
+    .concept {
+        background: #f5f0e8;
+        border-left: 6px solid #8b7355;
+    }
+    
+    .concept h3 {
+        color: #6b4423;
+        margin-bottom: 12px;
+        font-size: 1.3em;
+        font-weight: 700;
+    }
+    
+    .plain-english {
+        background: #fff9e6;
+        border-left: 6px solid #d4a574;
+    }
+    
+    .plain-english h3 {
+        color: #a0826d;
+        margin-bottom: 12px;
+        font-size: 1.2em;
+        font-weight: 600;
+    }
+    
+    .example {
+        background: #e8f4ea;
+        border-left: 6px solid #5a9367;
+    }
+    
+    .example h3 {
+        color: #3d6e47;
+        margin-bottom: 12px;
+        font-size: 1.2em;
+        font-weight: 600;
+    }
+    
+    .concept p, .plain-english p, .example p {
+        line-height: 1.7;
+        color: #4a4a4a;
+    }
+    
+    .mcq-container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        margin: 30px 0;
+        border: 3px solid #8b7355;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .mcq-question {
+        font-weight: 700;
+        font-size: 1.1em;
+        color: #6b4423;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+    
+    .mcq-options {
+        list-style: none;
+        margin-bottom: 20px;
+    }
+    
+    .mcq-options li {
+        background: #faf8f5;
+        padding: 15px 20px;
+        margin: 12px 0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 2px solid #e0d5c7;
+    }
+    
+    .mcq-options li:hover {
+        background: #f5f0e8;
+        border-color: #8b7355;
+        transform: translateX(8px);
+    }
+    
+    .show-answer-btn {
+        background: #8b7355;
+        color: white;
+        border: none;
+        padding: 14px 35px;
+        border-radius: 8px;
+        font-size: 1.05em;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(139, 115, 85, 0.3);
+    }
+    
+    .show-answer-btn:hover {
+        background: #6b4423;
+        transform: translateY(-2px);
+    }
+    
+    .answer-reveal {
+        display: none;
+        margin-top: 25px;
+        padding: 25px;
+        background: #e8f4ea;
+        border-left: 6px solid #5a9367;
+        border-radius: 10px;
+    }
+    
+    .answer-reveal.show { display: block; animation: fadeIn 0.5s; }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .answer-reveal .correct-answer {
+        font-weight: 700;
+        color: #3d6e47;
+        font-size: 1.15em;
+        margin-bottom: 15px;
+    }
+    
+    .answer-reveal .explanation {
+        color: #333;
+        line-height: 1.7;
+    }
+    
+    .navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 45px;
+        padding-top: 30px;
+        border-top: 2px solid #d4c4b0;
+    }
+    
+    .nav-btn {
+        background: #8b7355;
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+    }
+    
+    .nav-btn:hover:not(:disabled) {
+        background: #6b4423;
+        transform: scale(1.05);
+    }
+    
+    .nav-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+    
+    .slide-counter {
+        color: #8b7355;
+        font-weight: 700;
+        font-size: 1.15em;
+    }
+    
+    .progress-bar {
+        height: 6px;
+        background: #e0d5c7;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #8b7355 0%, #a0826d 100%);
+        transition: width 0.4s ease;
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="slide-container" id="slideContainer">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <div id="slideContent"></div>
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <div class="slide-counter" id="slideCounter">1 / 38</div>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+```
+<script>
+    const slides = [
+        {
+            title: "Developmental Psychology & Attachment Theory",
+            concept: "<strong>Developmental Psychology</strong> is the scientific study of how and why humans change over the course of their lives, focusing on cognitive, social, and emotional development from infancy through adulthood.",
+            plain: "It's basically studying how babies grow into kids, then teens, then adults - not just physically, but how they think, feel, and interact with others. We're trying to figure out what changes, when it changes, and why.",
+            example: "A 3-year-old believes that if they can't see you, you can't see them (playing hide-and-seek by covering their eyes). By age 7, they understand that others have different perspectives. This shift in thinking is what developmental psychologists study!",
+            question: "Which statement best describes developmental psychology?",
+            options: [
+                "A) Only studies children under age 5",
+                "B) Focuses solely on physical growth and height",
+                "C) Examines changes in cognition, emotion, and behavior across the lifespan",
+                "D) Only investigates abnormal development"
+            ],
+            answer: "C",
+            explanation: "Developmental psychology is a comprehensive field that studies ALL types of human development (cognitive, social, emotional, physical) across the ENTIRE lifespan - from infancy to old age. It's not limited to young children or physical changes alone."
+        },
+        {
+            title: "Critical and Sensitive Periods",
+            concept: "<strong>Critical Periods</strong> are specific time windows when certain developments MUST occur, or they won't happen at all. <strong>Sensitive Periods</strong> are times when development is easier, but not impossible outside this window.",
+            plain: "Think of critical periods like a train departure - miss it and you've missed it forever. Sensitive periods are more like 'best before' dates - it's ideal to do it during this time, but you can still do it later (just harder).",
+            example: "Language learning: Children can learn languages effortlessly before puberty (sensitive period). After puberty, you can still learn a new language, but it requires much more effort and you'll likely retain an accent. However, if a child has NO language exposure in early years (critical period), developing language later is nearly impossible.",
+            question: "A child who grows up with no exposure to language before age 7 will likely struggle with language development forever. This demonstrates:",
+            options: [
+                "A) A sensitive period",
+                "B) A critical period",
+                "C) Normal development",
+                "D) Cognitive decline"
+            ],
+            answer: "B",
+            explanation: "This demonstrates a critical period because the window for language development has rigid boundaries. If language exposure doesn't occur during this critical early period, the capacity for language development is severely and permanently impaired. This differs from sensitive periods, which have more flexible boundaries."
+        },
+        {
+            title: "Infant Interaction Patterns",
+            concept: "<strong>Interactional Synchrony:</strong> When adults and babies mirror each other's actions simultaneously to maintain communication. <strong>Reciprocity:</strong> When interaction flows both ways, with adult and infant taking turns responding.",
+            plain: "Synchrony is like a dance where you and your baby move together at the same time. Reciprocity is like a conversation - I say something, you respond, I respond back. Both are ways babies learn to communicate before they can even talk!",
+            example: "Synchrony: Baby smiles, mum smiles back immediately while making the same facial expression. Reciprocity: Baby coos, mum pauses and responds with 'oh really?', baby coos again. They're taking turns, like a conversation!",
+            question: "A mother sticks out her tongue, and her 3-week-old baby imitates by sticking out their tongue too. This is an example of:",
+            options: [
+                "A) Reciprocity only",
+                "B) Interactional synchrony only",
+                "C) Neither - babies can't imitate at 3 weeks",
+                "D) Attachment disorder"
+            ],
+            answer: "B",
+            explanation: "This is interactional synchrony - the baby is mirroring the mother's action simultaneously. Meltzoff & Moore (1977) found that babies as young as 12-21 days can imitate facial gestures like tongue protrusion. This demonstrates that imitation is possible from a very early age as an attachment strategy."
+        },
+        {
+            title: "What is Attachment?",
+            concept: "<strong>Attachment</strong> is a deep and enduring emotional bond that connects one person to another across time and space (Ainsworth, 1973; Bowlby, 1969). It goes beyond basic physical needs.",
+            plain: "It's that special connection between a baby and their caregiver that makes the baby feel safe and loved. It's not just about getting fed - it's about feeling emotionally secure. Think of it as an invisible emotional glue.",
+            example: "A toddler falls and scrapes their knee at the playground. They run crying to their parent - not because the parent can heal the wound better than anyone else, but because that emotional connection makes them feel comforted and safe. The parent's presence reduces distress.",
+            question: "The old 'cupboard theory' (Dollard & Miller, 1950) suggested babies attach to mothers because:",
+            options: [
+                "A) Mothers provide emotional comfort",
+                "B) Mothers satisfy basic physical needs like food",
+                "C) Babies are born with social needs",
+                "D) Mothers are genetically programmed to bond"
+            ],
+            answer: "B",
+            explanation: "The cupboard theory proposed that attachment formed simply because mothers provided food, warmth, and physical protection - basic physical needs. This theory was later challenged by Harlow's experiments, which showed that infant monkeys preferred a soft, comforting 'cloth mother' over a 'wire mother' that provided food, proving attachment is about comfort and security, not just feeding."
+        },
+        {
+            title: "Harlow's Monkey Studies (1958 & 1965)",
+            concept: "Harry Harlow's experiments with rhesus monkeys demonstrated that <strong>contact comfort</strong> is more important than food for attachment. Monkeys preferred a soft cloth 'mother' over a wire 'mother' that provided milk. Extended isolation caused severe, long-lasting psychological damage.",
+            plain: "Harlow proved that babies don't just love whoever feeds them - they love whoever makes them feel safe and comforted. Baby monkeys would cling to a soft, cuddly fake mum even though it didn't give them food. Without any comfort or contact, they became severely disturbed.",
+            example: "When scared by a loud mechanical toy, baby monkeys ran to the terry-cloth mother (no food) for comfort, NOT to the wire mother (who had the milk). When monkeys were completely isolated for long periods, they developed serious problems - rocking, withdrawing, and later couldn't parent their own babies properly.",
+            question: "What did Harlow's studies primarily demonstrate about attachment?",
+            options: [
+                "A) Food is the most important factor in forming attachments",
+                "B) Contact comfort is more important than food for attachment",
+                "C) Monkeys and humans attach differently",
+                "D) Isolation has no long-term effects on development"
+            ],
+            answer: "B",
+            explanation: "Harlow's experiments definitively showed that contact comfort trumps food in attachment formation. Baby monkeys spent most of their time with the soft, comforting cloth mother even though only the wire mother provided food. When frightened, they consistently sought comfort from the cloth mother. This overturned the 'cupboard theory' and demonstrated that attachment is fundamentally about emotional security and comfort, not just meeting physical needs."
+        },
+        {
+            title: "Stages of Attachment (Shaffer & Emerson)",
+            concept: "<strong>Stage 1: Asocial (0-6 weeks)</strong> - Babies respond similarly to objects and humans<br><strong>Stage 2: Indiscriminate (6 weeks-7 months)</strong> - Prefer familiar people but accept comfort from anyone<br><strong>Stage 3: Specific (7+ months)</strong> - Strong preference for primary caregiver, separation and stranger anxiety<br><strong>Stage 4: Multiple (9+ months)</strong> - Attachment to several people, less fear of strangers",
+            plain: "Babies start off not really caring who's who. Then they prefer familiar faces but anyone can cuddle them. Around 7 months, they pick a favorite person and get upset when separated or around strangers. Finally, they spread the love to multiple people (siblings, grandparents) and calm down about strangers.",
+            example: "A 4-month-old baby smiles at grandma and lets her hold them without fuss. At 8 months, the same baby cries when mum leaves the room and refuses to go to grandma. At 12 months, the baby is happy with both mum and grandma, and even bonds with the babysitter.",
+            question: "A 9-month-old baby cries when their mother leaves and shows distress around unfamiliar people. According to Schaffer and Emerson, this baby is in which stage?",
+            options: [
+                "A) Asocial stage",
+                "B) Indiscriminate attachment stage",
+                "C) Specific attachment stage",
+                "D) Multiple attachments stage"
+            ],
+            answer: "C",
+            explanation: "The baby is displaying classic signs of the specific attachment stage (7+ months): separation anxiety (crying when mother leaves) and stranger anxiety (distress around unfamiliar people). These behaviors indicate the baby has formed a strong primary attachment. While this baby may soon move into the multiple attachments stage, the presence of these anxieties clearly indicates they're currently in the specific attachment stage."
+        },
+        {
+            title: "The Strange Situation (Ainsworth, 1970)",
+            concept: "Mary Ainsworth developed a controlled observation method to assess attachment quality in 12-18 month olds. The procedure involves a series of separations and reunions between infant, mother, and a stranger in an unfamiliar playroom. Researchers observe: proximity to mother, exploration, stranger anxiety, separation anxiety, and reunion response.",
+            plain: "It's basically a controlled experiment where researchers watch how a baby reacts when mum leaves the room, a stranger appears, and mum comes back. Do they explore the toys? Do they cry? Do they ignore mum when she returns? These reactions reveal the quality of their attachment.",
+            example: "A researcher brings mum and baby into a room with toys. Mum sits down, baby plays. A stranger enters and talks to mum. Mum leaves (first separation). Mum returns (first reunion). Then mum leaves baby completely alone (second separation). Stranger returns, then mum returns (second reunion). Cameras record everything!",
+            question: "What is the PRIMARY purpose of the Strange Situation procedure?",
+            options: [
+                "A) To measure infant intelligence",
+                "B) To assess the quality of attachment between infant and caregiver",
+                "C) To determine if babies can recognize strangers",
+                "D) To teach babies independence"
+            ],
+            answer: "B",
+            explanation: "The Strange Situation was specifically designed to assess attachment quality - not intelligence, recognition abilities, or to teach anything. By observing how infants respond to separations and reunions with their caregiver, Ainsworth could classify attachment into different types (secure, insecure-avoidant, insecure-resistant). The procedure measures the infant's use of the caregiver as a secure base for exploration and a safe haven when distressed."
+        },
+        {
+            title: "Three Attachment Styles",
+            concept: "<strong>Secure (70%):</strong> Uses caregiver as secure base, moderate separation distress, easy to soothe, positive reunion<br><strong>Insecure-Avoidant (15%):</strong> Little separation distress, ignores/avoids caregiver at reunion, low stranger anxiety<br><strong>Insecure-Resistant (15%):</strong> Intense separation distress, clingy, difficult to soothe, mixed response at reunion (seeking and rejecting contact)",
+            plain: "Secure: 'Mum's here, I'm fine. Oh no, she left - I'm upset! She's back - yay, I feel better!' Avoidant: 'Whatever, mum left. Whatever, she's back. I don't really care.' Resistant: 'Don't leave me! You left! I'm SO upset! You're back but I'm still mad at you! Come here! Go away!'",
+            example: "Secure: Baby plays with toys while mum reads. Cries when she leaves. Brightens when she returns and reaches for her. Avoidant: Baby plays, barely reacts when mum leaves or returns. Resistant: Baby clings to mum, won't explore. Screams when she leaves. When she returns, reaches for her but then pushes away angrily.",
+            question: "A 1-year-old shows little distress when mother leaves and actively avoids her when she returns, showing more interest in toys than reunion. This suggests:",
+            options: [
+                "A) Secure attachment",
+                "B) Insecure-avoidant attachment",
+                "C) Insecure-resistant attachment",
+                "D) No attachment has formed"
+            ],
+            answer: "B",
+            explanation: "This is classic insecure-avoidant attachment. The key indicators are: minimal separation distress and active avoidance of the caregiver upon reunion. These babies have learned that the caregiver is not consistently responsive to their needs, so they suppress their attachment behaviors and focus on objects/toys instead. This differs from secure attachment (where babies actively seek reunion) and resistant attachment (where babies show intense distress and ambivalence)."
+        },
+        {
+            title: "Bowlby's Monotropic Theory",
+            concept: "John Bowlby proposed that attachment is an <strong>evolutionary adaptation</strong> - infants have an innate, biological drive to form attachment with a primary caregiver (usually the mother) to ensure survival. This one special attachment (monotropy) forms the template for all future relationships. Separation can cause long-term psychological harm.",
+            plain: "Bowlby said babies are born programmed to attach to one main person because, evolutionarily, babies who stayed close to caregivers survived. This first relationship becomes your relationship blueprint - it shapes how you'll relate to others throughout life. Break this bond too early, and it can cause lasting problems.",
+            example: "A baby whose mother is consistently responsive and loving develops secure attachment. This child grows up expecting relationships to be trustworthy and reliable. Conversely, a baby whose mother is inconsistent or neglectful might develop insecure attachment and grow up expecting relationships to be unreliable, affecting friendships and romantic relationships decades later.",
+            question: "According to Bowlby's theory, why do infants form attachments?",
+            options: [
+                "A) Because caregivers provide food and physical needs",
+                "B) Through classical conditioning with pleasure",
+                "C) Due to an innate, evolutionary drive for survival",
+                "D) Only when parents deliberately teach them to bond"
+            ],
+            answer: "C",
+            explanation: "Bowlby's monotropic theory is fundamentally evolutionary. He argued that attachment is an innate, biological drive that evolved because infants who stayed close to caregivers were more likely to survive to reproductive age. This differs from learning theories (classical/operant conditioning) that suggest attachment is learned, and from cupboard theory that emphasizes physical needs. Bowlby saw attachment as a pre-programmed survival mechanism, not something taught or learned."
+        },
+        {
+            title: "Jean Piaget's Cognitive Development Theory",
+            concept: "Jean Piaget (1896-1980), a Swiss psychologist, proposed that <strong>cognitive development</strong> occurs in distinct stages. Children don't simply know less than adults - they think in fundamentally different ways. Development involves constructing increasingly complex mental representations (schemas) of the world.",
+            plain: "Piaget discovered that kids aren't just 'small adults with less knowledge' - their brains actually work differently at different ages. A 5-year-old can't think the same way a 12-year-old can, even if you explain things really well. As they grow, their thinking abilities level up in predictable stages.",
+            example: "Tell a 4-year-old 'Imagine a world where dogs could fly' and they'll struggle - they can only think about real things they can see. Tell the same thing to an 11-year-old and they'll happily describe flying dogs, maybe even consider how evolution would need to change. Same question, totally different thinking abilities.",
+            question: "Piaget's revolutionary insight was that:",
+            options: [
+                "A) Children learn faster than adults",
+                "B) Children think qualitatively differently than adults, not just quantitatively",
+                "C) All children develop at exactly the same rate",
+                "D) Education has no impact on cognitive development"
+            ],
+            answer: "B",
+            explanation: "Piaget's key insight was that children think qualitatively (fundamentally/structurally) differently than adults, not just quantitatively (less knowledge). This was revolutionary because previous theories assumed children were simply 'miniature adults' who knew less. Piaget showed that a 5-year-old's cognitive processes are structurally different from a 15-year-old's - it's not about amount of knowledge, but about how they process information and understand the world."
+        },
+        {
+            title: "Schemas: Units of Knowledge",
+            concept: "<strong>Schemas</strong> are mental frameworks that contain our understanding of objects, people, or ideas. They're constructed from experience and become more detailed and complex as we develop. Babies are born with a few basic schemas (like sucking), then build thousands more throughout life.",
+            plain: "A schema is like a mental file folder. When you think 'dog,' you have a whole folder of information: four legs, barks, furry, has a tail, likes walks. That's your dog schema. Babies start with very basic folders and build more complex ones as they experience the world.",
+            example: "A toddler's 'dog' schema might just be: furry, four legs. When they see a cow, they might call it a dog because it matches their schema. As they learn, they develop separate schemas - the dog schema gets 'barks, smaller' while the cow schema gets 'moos, bigger, black and white patches.' Same starting point, but schemas get more sophisticated!",
+            question: "A schema is best described as:",
+            options: [
+                "A) A physical reflex babies are born with",
+                "B) A mental framework containing understanding of objects, people, or concepts",
+                "C) The ability to think abstractly",
+                "D) A learning disability"
+            ],
+            answer: "B",
+            explanation: "Schemas are mental frameworks - essentially organized patterns of thought or behavior - that contain our knowledge and understanding. They're not physical reflexes (though some early schemas might relate to reflexes like sucking), they're not abilities (though they enable abilities), and they're definitely not disorders. Schemas are the building blocks of knowledge, representing everything from concrete objects (dogs, cars) to abstract concepts (justice, friendship)."
+        },
+        {
+            title: "Motivation to Learn: Equilibration",
+            concept: "<strong>Disequilibrium</strong> is the uncomfortable feeling when our existing schemas can't explain something new. <strong>Equilibration</strong> is the drive to resolve this discomfort by adapting our understanding. According to Piaget, this discomfort motivates all learning.",
+            plain: "Disequilibrium is that 'wait, what?' feeling when something doesn't make sense based on what you know. It's uncomfortable, so your brain is motivated to figure it out and get back to equilibrium (everything makes sense again). That uncomfortable confusion is actually what drives you to learn!",
+            example: "A child who thinks 'heavy things sink, light things float' drops a heavy log in water and expects it to sink. It floats. Disequilibrium! That confusing feeling motivates them to explore and learn about density and buoyancy until their understanding makes sense again (equilibration achieved).",
+            question: "According to Piaget, what motivates children to learn?",
+            options: [
+                "A) Rewards and punishments from adults",
+                "B) The uncomfortable feeling when existing knowledge can't explain new experiences",
+                "C) A desire to please their teachers",
+                "D) Genetic programming to acquire specific skills"
+            ],
+            answer: "B",
+            explanation: "Piaget believed learning is internally motivated by disequilibrium - the uncomfortable cognitive state when our schemas don't match reality. This is fundamentally different from behaviorist theories that emphasize external rewards/punishments. For Piaget, children are natural scientists who are inherently driven to make sense of their world. When they encounter something their current understanding can't explain, the discomfort drives them to explore and adapt until they achieve equilibration."
+        },
+        {
+            title: "How Learning Happens: Assimilation & Accommodation",
+            concept: "<strong>Assimilation:</strong> Adding new information to existing schemas without changing them (fitting new experience into current understanding). <strong>Accommodation:</strong> Changing existing schemas or creating new ones when new information doesn't fit (altering understanding to match reality).",
+            plain: "Assimilation: 'Oh, that's just another type of the thing I already know about!' Accommodation: 'Wait, this is so different I need to completely change my understanding or create a whole new category.' One adds to what you know, the other transforms it.",
+            example: "Child with pet dogs sees a wolf at the zoo. Assimilation: 'Oh, that's a really big dog!' (adds to dog schema). Parent says 'Actually, that's a wolf - it's wild and different from dogs.' Accommodation: Child creates new 'wolf' schema or dramatically modifies understanding of canines to include both domestic and wild versions.",
+            question: "A child who calls a zebra a 'horse with stripes' is demonstrating:",
+            options: [
+                "A) Accommodation",
+                "B) Assimilation",
+                "C) Equilibration",
+                "D) Disequilibrium"
+            ],
+            answer: "B",
+            explanation: "This is assimilation - the child is fitting the new animal (zebra) into their existing 'horse' schema by simply adding the detail 'with stripes.' They haven't created a new schema for zebras or dramatically changed their understanding of horse-like animals. If the child later learns that zebras are a completely different species with different behaviors and creates a separate 'zebra' schema, that would be accommodation. Assimilation is the easier, first-attempt way we try to understand new things."
+        },
+        {
+            title: "Stage 1: Sensorimotor (0-2 years)",
+            concept: "Infants focus on physical sensations and developing motor coordination. They learn through trial and error about themselves and objects. Key achievement: <strong>object permanence</strong> (understanding objects exist even when out of sight), typically developing around 8 months.",
+            plain: "Babies learn by touching, tasting, seeing, and moving things. Their whole world is what they can sense right now. Before about 8 months, if you hide a toy, it's like the toy ceases to exist in their mind. After 8 months, they know 'hey, that toy is still there even though I can't see it!'",
+            example: "Play peek-a-boo with a 5-month-old and they're genuinely surprised every time you reappear - it's like you disappeared from existence! Play with a 10-month-old and they start anticipating your return and even pulling the blanket off your face - they know you're still there.",
+            question: "Roissin is 8 months old and continues to reach for her mother's phone even after it's been hidden behind a cushion. This demonstrates:",
+            options: [
+                "A) She has not yet developed object permanence",
+                "B) She has developed object permanence",
+                "C) She is in the pre-operational stage",
+                "D) She has attachment issues"
+            ],
+            answer: "B",
+            explanation: "Roissin's continued reaching for the hidden phone demonstrates she HAS developed object permanence. She understands that the phone continues to exist even when it's out of sight. Before developing object permanence (before ~8 months), babies act as if hidden objects have ceased to exist - 'out of sight, out of mind.' The fact that she persists in reaching for it shows she has formed a mental representation of the phone and knows it's still there behind the cushion."
+        },
+        {
+            title: "Stage 2: Pre-operational (2-7 years)",
+            concept: "Children are mobile and can use language but lack logical reasoning. Key limitations: <strong>Conservation</strong> (don't understand quantity stays constant despite appearance changes), <strong>Egocentrism</strong> (can't see from others' perspectives), <strong>Class inclusion</strong> (struggle with hierarchical categories).",
+            plain: "Kids this age can talk and move around but their logic is...creative! Spread out coins and they think there's more. They assume everyone sees exactly what they see. Ask if there are more dogs or more animals when looking at 5 dogs and 2 cats, and they'll say 'more dogs!' Their brains just can't do certain logical operations yet.",
+            example: "Conservation: Two identical glasses of juice. Pour one into a tall, thin glass. Child thinks the tall glass has more juice even though they watched you pour it - it LOOKS like more! Egocentrism: A child buying dad a toy truck for his birthday because THEY like trucks, not considering dad might want something else.",
+            question: "Tom (8 years) tricks his brother Bob (5 years) by spreading 8 sweets into a longer row, while 10 sweets are bunched together. Bob chooses the longer row thinking it has more. This demonstrates Bob's:",
+            options: [
+                "A) Inability to conserve number",
+                "B) Object permanence",
+                "C) Abstract reasoning ability",
+                "D) Secure attachment"
+            ],
+            answer: "A",
+            explanation: "Bob's error demonstrates a lack of conservation - specifically, conservation of number. Children in the pre-operational stage (2-7 years) don't yet understand that quantity remains constant even when appearance changes. Bob is fooled by the perceptual change (longer row) and hasn't developed the logical understanding that spreading out doesn't change the actual number. This is exactly what Piaget's conservation experiments demonstrated - young children are swayed by how things look rather than logical reasoning."
+        },
+        {
+            title: "Testing Egocentrism: Three Mountains Task",
+            concept: "Piaget & Inhelder (1956) showed children a model with three mountains, each with different features (cross, house, snow). A doll was placed at different positions. Children were asked what the doll could see. Pre-operational children consistently described what THEY could see, not what the doll could see, demonstrating egocentrism.",
+            plain: "Researchers set up a 3D model of mountains and put a doll on the other side. Then they asked kids 'what does the doll see?' Young kids described their own view, not the doll's. They literally couldn't imagine that someone in a different position would see things differently - classic egocentrism.",
+            example: "Child sits on one side of the mountain model seeing a house on the left mountain. Doll sits opposite. When asked which photo shows the doll's view, the child picks the photo showing house on the left - their own view! They can't mentally rotate their perspective to imagine what it looks like from the doll's position.",
+            question: "The three mountains task demonstrates that pre-operational children:",
+            options: [
+                "A) Cannot recognize mountains",
+                "B) Struggle to understand that others have different visual perspectives",
+                "C) Have poor memory",
+                "D) Cannot understand object permanence"
+            ],
+            answer: "B",
+            explanation: "The three mountains task specifically tests perspective-taking ability. Pre-operational children's egocentrism means they cannot decentre - they cannot mentally step outside their own viewpoint to understand that someone in a different position sees things differently. This is a cognitive limitation, not about memory or recognition. Interestingly, later research (Hughes, 1975) found that with more child-friendly tasks, even 3.5-year-olds could show some perspective-taking, suggesting Piaget may have underestimated young children's abilities."
+        },
+        {
+            title: "Class Inclusion Challenge",
+            concept: "<strong>Class inclusion</strong> is understanding that categories can have sub-categories. Piaget & Inhelder (1964) showed children 5 dogs and 2 cats and asked 'Are there more dogs or more animals?' Children under 7 said 'more dogs,' failing to understand that dogs are a subset of animals and must be compared to the whole category.",
+            plain: "Young kids struggle with nested categories. They can understand that something IS a dog AND an animal, but when you ask them to compare dogs to animals, their brains can't hold both levels at once. They focus on dogs vs. cats and forget that all of them are animals!",
+            example: "Show a child pictures: 7 roses and 3 tulips. Ask 'Are there more roses or more flowers?' A 5-year-old will say 'more roses!' They're mentally comparing roses to tulips (the visible sub-groups), not roses to the whole category of flowers. A 9-year-old understands: 'Well, roses AND tulips are flowers, so there are more flowers.'",
+            question: "When shown 5 dogs and 2 cats and asked 'are there more dogs or more animals?', a 6-year-old says 'more dogs.' This demonstrates difficulty with:",
+            options: [
+                "A) Object permanence",
+                "B) Conservation",
+                "C) Class inclusion",
+                "D) Egocentrism"
+            ],
+            answer: "C",
+            explanation: "This is a classic class inclusion problem. The child cannot simultaneously think of dogs as both members of the 'dog' class AND members of the larger 'animal' class. They're mentally comparing dogs (5) to cats (2), not dogs (5) to all animals (7). This demonstrates the pre-operational child's inability to understand hierarchical classifications - that a single item can belong to multiple nested categories simultaneously. Later research (Siegler & Svetina, 2006) suggests children as young as 5 may be capable of class inclusion with appropriate tasks."
+        },
+        {
+            title: "Stage 3: Concrete Operations (7-11 years)",
+            concept: "Children develop logical 'operations' - they can conserve, understand others' perspectives, and grasp class inclusion. HOWEVER, they can only apply these logical operations to <strong>concrete</strong> (physical, visible) objects. They still struggle with abstract ideas and hypothetical situations they cannot see or touch.",
+            plain: "Finally, logic! Kids this age can handle all the things that stumped them before - but only if they can see or touch the things they're thinking about. Show them real objects and they're logical geniuses. Ask them to imagine something abstract or hypothetical and they're stuck again.",
+            example: "Give an 8-year-old 20 actual blocks and ask them to figure out different ways to group them - they'll succeed brilliantly. Ask the same child 'imagine if blocks could be any color that doesn't exist - how would you sort them?' They struggle because they can't visualize non-existent colors. They need concrete reality.",
+            question: "The key limitation of the concrete operations stage is that children:",
+            options: [
+                "A) Cannot conserve quantity",
+                "B) Still show egocentric thinking",
+                "C) Can only reason about physical objects, not abstract ideas",
+                "D) Cannot understand object permanence"
+            ],
+            answer: "C",
+            explanation: "The defining limitation of concrete operations is that children can apply logical reasoning ONLY to concrete, tangible objects they can directly perceive. They've overcome earlier limitations (conservation, egocentrism, object permanence), but they still cannot think systematically about abstract concepts, hypothetical situations, or things they cannot physically experience. This is why it's called 'concrete' operations - the operations (logical processes) only work with concrete reality, not abstractions."
+        },
+        {
+            title: "Stage 4: Formal Operations (11+ years)",
+            concept: "Adolescents and adults can think <strong>abstractly</strong> and <strong>hypothetically</strong>. They can reason about situations they've never experienced, consider multiple variables systematically, use deductive logic, and focus on the logical form of arguments rather than being distracted by content.",
+            plain: "Finally, full adult thinking! You can imagine 'what if' scenarios, think about abstract concepts like justice or infinity, use proper scientific reasoning, and follow logical arguments even when they're about impossible things. Your brain can handle ideas that don't exist in the real world.",
+            example: "Piaget's test: 'All yellow cats have two heads. I have a yellow cat named Charlie. How many heads does Charlie have?' Young children say 'Cats don't have two heads!' - distracted by the impossible content. Adolescents say 'Two' because they can follow the logical form even with absurd content. They can separate form from content.",
+            question: "Which ability is characteristic of formal operational thinking?",
+            options: [
+                "A) Object permanence",
+                "B) Conservation of number",
+                "C) Reasoning about hypothetical situations and abstract concepts",
+                "D) Basic language skills"
+            ],
+            answer: "C",
+            explanation: "Hypothetical and abstract reasoning defines formal operations. Object permanence develops in sensorimotor stage (0-2 years), conservation in concrete operations (7-11 years), and language in sensorimotor/pre-operational stages. What makes formal operations unique is the ability to think about possibilities that don't exist, abstract concepts that can't be touched (like justice, infinity, or love), and to reason logically about hypothetical scenarios. This is the highest level of cognitive development in Piaget's theory."
+        },
+        {
+            title: "Evaluating Piaget's Theory",
+            concept: "<strong>Strengths:</strong> Revolutionized understanding of child cognition; inspired activity-based learning in education. <strong>Limitations:</strong> May have underestimated young children's abilities (e.g., Hughes' 1975 study showed 3.5-year-olds could decentre); underplayed role of social interaction; questionable methodology in some tasks (children may misinterpret what's being asked).",
+            plain: "Piaget got a LOT right and changed how we teach kids. But later research shows he sometimes sold young kids short - they're smarter than he thought! Also, he focused heavily on individual discovery and didn't emphasize enough how important other people are in learning (that's where Vygotsky comes in).",
+            example: "Piaget thought young kids couldn't understand others' perspectives. But Hughes (1975) created a child-friendly version with a 'naughty boy doll' hiding from policemen, and found 3.5-year-olds COULD position the doll where police couldn't 'see' it - showing they DO understand different perspectives when the task makes sense to them!",
+            question: "One major criticism of Piaget's theory is that he:",
+            options: [
+                "A) Focused too much on social factors in learning",
+                "B) Overestimated children's abilities at all ages",
+                "C) May have underestimated young children and underplayed social factors",
+                "D) Ignored cognitive development entirely"
+            ],
+            answer: "C",
+            explanation: "Research following Piaget has shown two main limitations: (1) He underestimated young children - studies like Hughes (1975) and Baillargeon's work show children are more capable than Piaget thought, especially when tasks are designed in child-friendly ways; (2) He underplayed social factors - Piaget focused on the individual child's discovery, but others (like Vygotsky) showed that social interaction and cultural context are crucial for cognitive development. These criticisms don't invalidate Piaget's work, but they refine and extend it."
+        },
+        {
+            title: "Lev Vygotsky's Socio-Cultural Theory",
+            concept: "Lev Vygotsky (1896-1934) agreed with Piaget on basic developmental sequences but emphasized the <strong>social and cultural context</strong> of learning. He believed cognitive development is fundamentally a social process - children learn by interacting with more knowledgeable others (experts) within their culture.",
+            plain: "Vygotsky basically said: 'Hold up, Piaget - kids don't just discover things alone. They learn by working with people who know more than them!' Culture matters, language matters, and who you learn from matters. We're social beings who learn socially.",
+            example: "A child learning to tie shoes. Piaget would focus on the child figuring out the motor coordination independently. Vygotsky would emphasize the parent showing the technique, talking through the steps, and gradually reducing help as the child improves - learning through social interaction.",
+            question: "The biggest difference between Piaget and Vygotsky's theories is:",
+            options: [
+                "A) Piaget believed development happens, Vygotsky didn't",
+                "B) Vygotsky emphasized social and cultural factors much more than Piaget",
+                "C) Vygotsky thought children were less capable than Piaget did",
+                "D) They studied completely different age groups"
+            ],
+            answer: "B",
+            explanation: "While both theorists agreed on basic developmental sequences, their key difference lies in what drives development. Piaget emphasized individual discovery and biological maturation, while Vygotsky argued that cognitive development is fundamentally social and cultural - shaped by language, cultural tools, and interaction with more knowledgeable others. For Vygotsky, you can't separate cognitive development from its social and cultural context. This perspective leads to different educational implications: Piaget favored discovery learning, while Vygotsky emphasized guided participation and scaffolding."
+        },
+        {
+            title: "The Zone of Proximal Development (ZPD)",
+            concept: "The <strong>ZPD</strong> is the gap between what a child can do alone and what they can achieve with help from an expert. It represents the 'learning zone' - tasks too hard to do alone but achievable with guidance. Learning is most effective when targeted at this zone.",
+            plain: "Imagine three zones: (1) stuff you can do easily alone, (2) stuff you can't do even with help, and (3) the sweet spot in between - stuff that's challenging but possible with guidance. That middle zone is the ZPD, where real learning happens!",
+            example: "A 7-year-old learning to ride a bike: Can walk and run alone (too easy). Can't do a backflip on the bike (too hard). Can learn to ride with stabilizers and dad holding the seat (ZPD!). With support, they cross from 'can't do it' to 'can do it,' and the ZPD shifts to harder skills.",
+            question: "The Zone of Proximal Development represents:",
+            options: [
+                "A) What a child has already mastered",
+                "B) The gap between what a child can do alone vs. with expert help",
+                "C) Tasks that are impossible for a child",
+                "D) A physical area in the classroom"
+            ],
+            answer: "B",
+            explanation: "The ZPD is specifically the gap between independent performance and assisted performance. It's not about what's already mastered (that's below the ZPD) or what's impossible (that's above the ZPD). The ZPD represents potential development - capabilities that are emerging but not yet fully developed. This concept revolutionized education because it suggests we should teach slightly ahead of where children currently are, providing support to help them reach new levels. As Vygotsky said, 'What the child can do in cooperation today, he can do alone tomorrow.'"
+        },
+        {
+            title: "Scaffolding: Supporting Learning",
+            concept: "<strong>Scaffolding</strong> is the support provided by experts to help children cross the ZPD. Five key aspects: (1) <strong>Recruitment</strong> - engaging interest, (2) <strong>Reduction of freedom</strong> - focusing attention, (3) <strong>Direction maintenance</strong> - keeping motivated, (4) <strong>Marking critical features</strong> - highlighting important parts, (5) <strong>Demonstration</strong> - showing how. Support gradually withdraws as competence increases.",
+            plain: "Scaffolding is like the temporary supports on a building under construction - you give lots of help at first, then gradually remove it as the structure gets stronger. Start with maximum support (demonstrations, step-by-step guidance), then fade to general prompts as the child gets better.",
+            example: "Teaching a child to draw: Level 5 (max help): 'Watch me draw this circle...' draws it. Level 4: Helps child grip crayon. Level 3: Points to crayons. Level 2: 'Try the blue crayon!' Level 1: 'Draw something else now.' As child improves, you move down the levels until they're drawing independently.",
+            question: "Which example best demonstrates scaffolding?",
+            options: [
+                "A) Letting a child figure everything out completely alone",
+                "B) Doing the task for the child every time",
+                "C) Providing decreasing levels of help as the child becomes more competent",
+                "D) Punishing mistakes during learning"
+            ],
+            answer: "C",
+            explanation: "Scaffolding involves providing just enough support to help the child succeed, then gradually removing that support as competence increases. It's not pure discovery learning (which would be A) nor doing it for them (which would be B). The key feature is the gradual withdrawal of support - you start with maximum assistance and systematically reduce it as the child masters the skill. Research by Conner & Cross (2003) confirmed this pattern in mother-child interactions, showing that intervention decreased as children gained experience."
+        },
+        {
+            title: "Evidence Supporting Vygotsky's Theory",
+            concept: "<strong>ZPD Evidence:</strong> Roazzi & Bryant (1998) found children performed much better at estimating sweets when helped by an older child. <strong>Scaffolding Evidence:</strong> Conner & Cross (2003) longitudinal study showed mothers used less intervention as children became more experienced, supporting the scaffolding principle.",
+            plain: "Research proves Vygotsky was right! Kids genuinely do better when working with someone more experienced - they can achieve things they couldn't do alone. And parents naturally scaffold - they help loads at first, then back off as kids get better. It's not just theory; it's how learning actually works!",
+            example: "In Roazzi & Bryant's study, kids trying to estimate how many sweets were in a box alone weren't very accurate. Give them an older child to work with, and suddenly they're much better - the 'expert' (older child) helps them develop better estimation strategies, demonstrating the ZPD in action.",
+            question: "Roazzi & Bryant (1998) found that children estimated quantities better with help from an older child. This supports:",
+            options: [
+                "A) Piaget's theory of individual discovery",
+                "B) The concept of the Zone of Proximal Development",
+                "C) Harlow's attachment research",
+                "D) Baillargeon's violation of expectation"
+            ],
+            answer: "B",
+            explanation: "This finding directly supports the ZPD concept - children performed better with expert assistance (older child) than they could alone. The older child helped them bridge the gap between their current independent ability and their potential ability. This demonstrates Vygotsky's core principle that learning is fundamentally social and that children can achieve more with appropriate support from a more knowledgeable other. The improved performance with help defines the ZPD - it's what they can do with assistance that they couldn't do independently."
+        },
+        {
+            title: "Renée Baillargeon's Challenge to Piaget",
+            concept: "Renée Baillargeon challenged Piaget's timeline for object permanence. She argues that even very young babies (5-6 months) have a well-developed understanding of the physical world, including object permanence. Piaget's tests may have underestimated infants because they required motor skills babies didn't yet have.",
+            plain: "Baillargeon said: 'Hold on, Piaget was testing babies by making them REACH for hidden objects. What if babies understand objects still exist, but just can't coordinate their bodies to reach yet?' She found a clever way to test understanding without requiring physical action - and found babies know way more than Piaget thought!",
+            example: "Imagine testing whether you understand gravity by asking you to solve physics equations. You fail, but not because you don't understand gravity - you just can't do the math! Similarly, Piaget asked babies to reach for hidden objects. Babies might understand they're there but lack motor control to reach. Baillargeon found a better test.",
+            question: "Baillargeon's main criticism of Piaget's object permanence research was:",
+            options: [
+                "A) Piaget studied the wrong age group",
+                "B) Piaget's tests required motor skills babies might not have, underestimating their cognitive understanding",
+                "C) Object permanence doesn't actually develop",
+                "D) Piaget overestimated babies' abilities"
+            ],
+            answer: "B",
+            explanation: "Baillargeon's key insight was that Piaget's blanket-and-ball study confounded cognitive understanding with motor ability. A baby might understand that an object still exists when hidden (cognitive) but lack the motor coordination to reach for it (physical). By testing babies' understanding through looking behaviors rather than reaching (violation of expectation method), Baillargeon found evidence of object permanence much earlier than Piaget - around 5-6 months vs. 8 months. This doesn't mean Piaget was wrong about development, just that babies understand more than their physical abilities reveal."
+        },
+        {
+            title: "Violation of Expectation (VOE) Method",
+            concept: "<strong>VOE</strong> is Baillargeon's research method where babies view possible (normal) and impossible (physics-defying) events. Babies look longer at impossible events, suggesting they're surprised - which means they have expectations about how the physical world works. This scrutiny of impossible events shows understanding of object permanence as early as 5-6 months.",
+            plain: "The logic: If babies know how the world works, they'll be surprised (stare longer) when something impossible happens. Like if you saw a car drive through a wall, you'd stare because it violates what you know about solid objects. Babies do the same - they stare at 'magic trick' events that break physics rules!",
+            example: "Show a baby a toy car rolling behind a screen, then reveal the car on the other side (possible event) - baby glances briefly. Now show the car rolling behind a screen, but when you lift the screen, the car has vanished (impossible!) - baby stares much longer. The extended looking suggests 'That's not right!' - showing they understood the car should still be there (object permanence).",
+            question: "In violation of expectation research, when babies look longer at an impossible event, it suggests:",
+            options: [
+                "A) They are confused and have no understanding",
+                "B) They have expectations about physics and are surprised when those expectations are violated",
+                "C) They prefer impossible events because they're more colorful",
+                "D) They cannot see the difference between events"
+            ],
+            answer: "B",
+            explanation: "Extended looking time indicates surprise, and surprise indicates violated expectations. If babies had no understanding of physics, they would look equally at all events. The fact that they look longer at impossible events (like objects disappearing or floating in mid-air) suggests they have core knowledge about how the physical world works and are surprised when events violate these principles. This looking behavior doesn't require motor skills, making it a better measure of cognitive understanding than Piaget's reaching tests. Baillargeon's research suggests babies are born with or quickly develop a Physical Reasoning System (PRS)."
+        },
+        {
+            title: "The Physical Reasoning System (PRS)",
+            concept: "Baillargeon proposes that infants are born with a built-in <strong>Physical Reasoning System (PRS)</strong> - a hard-wired, innate understanding of basic physics principles. This system starts primitive but rapidly develops through experience. It explains why very young babies show understanding of object permanence, solidity, and gravity.",
+            plain: "Rather than learning physics from scratch, babies come pre-loaded with basic physics software - like your phone has built-in apps. They know solid objects can't pass through each other, things fall down not up, and hidden objects still exist. This software gets updated with experience, but the basics are there from the start!",
+            example: "Show a 4-month-old a ball appearing to roll through a solid wall - they look longer (surprised) because their PRS says 'solid objects shouldn't do that!' This isn't learned through trial and error; it's built-in knowledge. Over time, this basic system gets more sophisticated as they experience more complex physics scenarios.",
+            question: "The Physical Reasoning System (PRS) suggests that:",
+            options: [
+                "A) All physical knowledge must be learned through experience",
+                "B) Infants are born with innate, basic understanding of physical principles",
+                "C) Babies cannot understand physics until age 5",
+                "D) Physical reasoning only develops in formal operations"
+            ],
+            answer: "B",
+            explanation: "Baillargeon's PRS concept is fundamentally nativist - she argues we're born with core knowledge about physics rather than constructing it entirely from experience (as Piaget suggested). The PRS gives infants innate expectations about solidity, continuity, and object permanence. This doesn't mean all physical knowledge is innate - the system starts primitive and becomes more sophisticated through experience - but the foundation is built-in. This challenges Piaget's constructivist view and suggests evolution has equipped us with essential physics knowledge to navigate the world safely from the start."
+        },
+        {
+            title: "Educational Applications",
+            concept: "Piaget's ideas revolutionized classrooms through <strong>activity-based learning</strong> and discovery learning. Vygotsky inspired <strong>collaborative learning</strong>, peer tutoring, and the importance of teacher scaffolding. Both emphasize children as active participants in learning, not passive recipients.",
+            plain: "Thanks to Piaget: hands-on science experiments, math manipulatives, letting kids explore. Thanks to Vygotsky: group work, older kids helping younger ones, teachers providing 'just enough' help. Modern classrooms blend both - kids discover things through activity (Piaget) while working with others who guide them (Vygotsky).",
+            example: "Primary school science: Rather than lecture about magnets (old way), give kids actual magnets to explore (Piaget - discovery). Pair them with a partner who's done it before and have the teacher circulate giving hints (Vygotsky - scaffolding and ZPD). Best of both theories in action!",
+            question: "Activity-based learning in modern classrooms is primarily influenced by:",
+            options: [
+                "A) Harlow's attachment research",
+                "B) Piaget's constructivist theory",
+                "C) Ainsworth's Strange Situation",
+                "D) Classical conditioning"
+            ],
+            answer: "B",
+            explanation: "Piaget's constructivist theory - the idea that children construct their own knowledge through active exploration and discovery - directly inspired activity-based learning. His emphasis on children as 'little scientists' who learn by doing, experiencing disequilibrium, and forming their own schemas led educators to move away from passive lectures toward hands-on, experiential learning. Children engaging with manipulatives, conducting experiments, and exploring concepts through physical activity all stem from Piaget's insight that cognitive development requires active construction, not passive reception of information."
+        },
+        {
+            title: "Cultural Context in Development",
+            concept: "Vygotsky emphasized that cognitive development is shaped by <strong>cultural context</strong>. Different cultures prioritize different skills, use different tools (including language), and have different expectations for children. This means cognitive abilities may develop differently across cultures - not because of biological differences, but because of what each culture values and teaches.",
+            plain: "Your culture shapes what you learn and how you think. A child growing up in a fishing village learns ocean navigation skills. A child in New York learns subway navigation. Both are developing 'navigation skills' but in culturally relevant ways. Culture provides the tools and priorities for cognitive development.",
+            example: "Australian Aboriginal children develop extraordinary spatial navigation and tracking skills because their culture values and teaches these abilities. Western children might develop stronger literacy and mathematical skills earlier because schools emphasize these. Neither is 'smarter' - they're developing different cognitive tools based on cultural priorities and available learning opportunities.",
+            question: "According to Vygotsky, cultural differences in cognitive abilities exist because:",
+            options: [
+                "A) Some cultures have genetically superior intelligence",
+                "B) Different cultures teach and value different skills through social interaction",
+                "C) Piaget's stages don't apply to non-Western cultures",
+                "D) Critical periods vary by culture"
+            ],
+            answer: "B",
+            explanation: "Vygotsky's socio-cultural theory emphasizes that cognitive development is shaped by cultural tools, values, and practices transmitted through social interaction. Cultural differences in abilities are not biological but result from what skills are emphasized, practiced, and valued in each culture. The 'expert' knowledge that children acquire through the ZPD depends on what expertise exists and is valued in their culture. This perspective shifted developmental psychology from viewing development as universal and biologically determined to recognizing it as culturally situated and socially constructed."
+        },
+        {
+            title: "Comparing Developmental Theories",
+            concept: "<strong>Piaget:</strong> Individual discovery, universal stages, biological maturation. <strong>Vygotsky:</strong> Social interaction, cultural variation, guided learning. <strong>Baillargeon:</strong> Innate knowledge systems, abilities present earlier than Piaget thought. These aren't competing but complementary - development involves biology, individual exploration, AND social/cultural factors.",
+            plain: "Think of it like cooking: Piaget says you discover recipes yourself. Vygotsky says you learn from grandma showing you. Baillargeon says you're born knowing basic stuff like 'fire is hot.' The truth? All three happen! You're born with some knowledge, you figure some things out yourself, and you learn loads from other people.",
+            example: "Learning to read: You're born with language-ready brain structures (Baillargeon - innate). You explore books and notice patterns (Piaget - discovery). Your teacher and parents guide you, sound out words with you, and gradually reduce help (Vygotsky - scaffolding). Reading development needs all three components!",
+            question: "The most accurate view of cognitive development is that it involves:",
+            options: [
+                "A) Only biological maturation (Piaget)",
+                "B) Only social learning (Vygotsky)",
+                "C) Only innate knowledge (Baillargeon)",
+                "D) A combination of innate abilities, individual discovery, and social/cultural factors"
+            ],
+            answer: "D",
+            explanation: "Modern developmental psychology recognizes that cognitive development is multifaceted, involving innate predispositions (Baillargeon's PRS), active individual construction (Piaget's schemas and discovery), AND social/cultural transmission (Vygotsky's ZPD and scaffolding). These theories aren't mutually exclusive - they describe different aspects of development. Real learning involves all three: we're born with foundational knowledge systems, we actively explore and construct understanding, and we're guided by cultural tools and more knowledgeable others. The richest understanding comes from integrating these perspectives."
+        },
+        {
+            title: "Research Methods in Developmental Psychology",
+            concept: "Key methods include: <strong>Observational studies</strong> (watching natural behavior), <strong>Correlational studies</strong> (examining relationships between variables), <strong>Case studies</strong> (in-depth analysis of individuals), and <strong>Interviews</strong> (gathering verbal reports). Each method has strengths and limitations for studying development.",
+            plain: "Researchers use different tools to study development: Watch kids naturally (observation), see if things are related (correlation), deeply study one person (case study), or just ask questions (interview). Like having different lenses to examine the same thing - each shows you something different.",
+            example: "Observational: Watching how toddlers interact on a playground. Correlational: Checking if reading to babies correlates with later vocabulary. Case study: Following one child with exceptional memory abilities for years. Interview: Asking teenagers about their friendships. Different questions need different methods!",
+            question: "Which research method would be BEST for understanding the relationship between screen time and language development?",
+            options: [
+                "A) Case study of one child",
+                "B) Correlational study examining both variables across many children",
+                "C) Interview asking children about their screen use",
+                "D) Observation of a single playgroup"
+            ],
+            answer: "B",
+            explanation: "A correlational study would be best for examining the relationship between two variables (screen time and language development) across a large sample. Case studies provide depth but not generalizability. Interviews might be unreliable (children may not accurately report screen time). Single observations lack scope. Correlation allows researchers to measure both variables across many children and examine whether they're related - though importantly, correlation doesn't prove causation."
+        },
+        {
+            title: "Implications for Parents and Educators",
+            concept: "Understanding developmental psychology helps adults support children appropriately: <strong>Provide opportunities for discovery</strong> (Piaget), <strong>Scaffold learning in the ZPD</strong> (Vygotsky), <strong>Don't underestimate young children's understanding</strong> (Baillargeon), and <strong>Recognize that secure attachment</strong> provides the foundation for exploration and learning.",
+            plain: "The big takeaways: Let kids explore and make discoveries. Help them with tasks just beyond their current ability. Don't assume young kids can't understand stuff - they might surprise you. And make sure they feel emotionally secure first - can't learn if you don't feel safe!",
+            example: "A parent teaching their 6-year-old to cook: Provide safe exploration (Piaget - let them stir, taste). Offer just-right challenges with guidance (Vygotsky - you crack the egg together first). Trust they understand safety (Baillargeon - they grasp hot = dangerous). Make it emotionally positive (Attachment - praise effort, stay patient). All theories working together!",
+            question: "Based on developmental theories, the BEST approach to teaching a new skill is:",
+            options: [
+                "A) Do it for the child so they can watch",
+                "B) Leave the child alone to figure it out with no help",
+                "C) Provide appropriate support within the child's ZPD while allowing some discovery",
+                "D) Wait until the child is much older to avoid frustration"
+            ],
+            answer: "C",
+            explanation: "The optimal approach integrates Vygotsky (scaffolding within ZPD) and Piaget (allowing discovery). This means providing support that challenges the child appropriately - not doing it for them (which prevents learning) or leaving them completely alone (which may exceed their capabilities). Working in the ZPD with scaffolding allows children to achieve more than they could independently while still actively constructing their understanding. This balanced approach respects both the social nature of learning and the importance of active engagement."
+        },
+        {
+            title: "Longitudinal vs Cross-Sectional Research",
+            concept: "<strong>Longitudinal studies</strong> follow the same individuals over time, allowing researchers to see developmental changes within individuals. <strong>Cross-sectional studies</strong> compare different age groups at one point in time. Longitudinal provides richer data but takes years; cross-sectional is faster but can confound age with cohort effects.",
+            plain: "Longitudinal: Follow the same 100 kids from age 5 to 15, testing them annually. Takes 10 years but you see REAL change. Cross-sectional: Test 5-year-olds, 10-year-olds, and 15-year-olds all this year. Fast, but the differences might be due to when they were born, not just age.",
+            example: "Studying smartphone impact on development: Longitudinal would track 1,000 babies born in 2020, measuring smartphone use and development annually for 18 years. Cross-sectional would test 18-year-olds, 10-year-olds, and 2-year-olds in 2024 - but the 18-year-olds grew up without smartphones (different experience!), creating confounding variables.",
+            question: "A researcher wants to study how attachment style in infancy predicts adult relationships. The BEST method would be:",
+            options: [
+                "A) Cross-sectional study comparing different age groups",
+                "B) Longitudinal study following infants into adulthood",
+                "C) Case study of one individual",
+                "D) Interview asking adults to remember their infant attachment"
+            ],
+            answer: "B",
+            explanation: "To examine how infant attachment predicts adult outcomes requires following the same individuals over time - this is the definition of a longitudinal study. Cross-sectional studies can't show individual developmental trajectories. Case studies lack generalizability. Adult retrospective reports about infant attachment are unreliable (memory bias). Only a longitudinal design allows researchers to measure attachment in infancy and then track those same individuals into adulthood to see if early attachment predicts later relationship patterns."
+        },
+        {
+            title: "Ethics in Developmental Research",
+            concept: "Research with children requires special ethical considerations: <strong>Informed consent from parents</strong>, <strong>assent from children</strong> (age-appropriate agreement), <strong>right to withdraw</strong>, <strong>minimizing distress</strong>, and <strong>confidentiality</strong>. Researchers must balance scientific value against potential harm to vulnerable participants.",
+            plain: "Because kids can't fully consent like adults, researchers need extra protection: parents must agree, kids should agree too (in kid-friendly language), anyone can quit anytime, don't upset kids, and keep their info private. The potential benefits must outweigh any risks or discomfort.",
+            example: "Modern ethics would NEVER allow Harlow's isolation experiments - the severe psychological harm to monkeys outweighs scientific value, especially now that we have the findings. Similarly, researchers studying separation anxiety must ensure any distress is minimal and brief, parents are fully informed, and children can stop participating immediately if upset.",
+            question: "Why would Harlow's isolation studies likely NOT be approved by modern ethics boards?",
+            options: [
+                "A) They were too expensive to conduct",
+                "B) The severe and lasting psychological harm outweighs the scientific benefit",
+                "C) Monkeys can't give informed consent",
+                "D) Modern researchers already know everything about attachment"
+            ],
+            answer: "B",
+            explanation: "Modern ethical standards require that potential benefits outweigh harms, and that harm is minimized wherever possible. Harlow's isolation studies caused severe, permanent psychological damage to the monkeys (depression, inability to socialize, abusive parenting behaviors). While the research produced valuable insights about attachment, modern ethics boards would judge that the extreme suffering inflicted isn't justified, especially since we now have the knowledge and can use less harmful methods. The cost-benefit analysis no longer favors this type of research."
+        },
+        {
+            title: "Individual Differences in Development",
+            concept: "While developmental theories describe typical patterns, there's substantial <strong>individual variation</strong> in developmental timing and pathways. Factors include: <strong>genetics, temperament, environment, culture, and unique experiences</strong>. Ranges of 'normal' development are wide, and different doesn't necessarily mean delayed or advanced.",
+            plain: "Not all kids hit milestones at the same time, and that's completely normal! Some walk at 10 months, others at 15 months - both fine. Some kids are naturally shy, others outgoing from birth. Different family cultures, experiences, and genetic factors mean development looks different for everyone within the normal range.",
+            example: "Two children, both neurotypical: Child A starts speaking in full sentences at 18 months and reads at age 3. Child B says first words at 18 months and reads at age 6. Both are developing normally - Child A is faster with language, but Child B might excel earlier in physical coordination or social skills. Different timelines, both healthy.",
+            question: "Two children of the same age show different rates of language development. This demonstrates:",
+            options: [
+                "A) One child is definitely delayed and needs intervention",
+                "B) Normal individual variation in developmental timing",
+                "C) One child will definitely be more intelligent as an adult",
+                "D) Poor parenting in one family"
+            ],
+            answer: "B",
+            explanation: "Individual variation in developmental timing is completely normal and expected. Within the typical range, some children develop skills earlier and others later without any indication of problems or future differences in ability. Many factors influence timing: genetics, temperament, environmental input, cultural practices, and even random variation. Unless a child falls significantly outside the normal range or shows regression, differences in timing don't indicate delays, superior ability, or parenting issues - they're just natural human variation."
+        },
+        {
+            title: "Neurodevelopment and Brain Plasticity",
+            concept: "The developing brain shows remarkable <strong>plasticity</strong> - ability to reorganize in response to experience. <strong>Synaptic pruning</strong> eliminates unused connections while strengthening frequently used pathways. Early experiences shape brain architecture, but the brain remains somewhat plastic throughout life, allowing for learning and recovery from injury.",
+            plain: "The brain is like a garden: it overgrows connections at first, then prunes away what you don't use and strengthens what you do use. Early experiences heavily shape your brain, but it never completely loses its ability to change and adapt - you can always learn new things, your brain just gets a bit less flexible with age.",
+            example: "A child learning piano creates and strengthens neural pathways for music and motor coordination. Stop practicing and those connections get pruned away. Adult stroke victims can relearn lost skills as other brain areas compensate - that's plasticity in action. It's harder than in childhood, but still possible because brains stay somewhat flexible.",
+            question: "Brain plasticity is highest during:",
+            options: [
+                "A) Adulthood, when the brain is fully developed",
+                "B) Early childhood, though some plasticity continues throughout life",
+                "C) Only during critical periods, with zero plasticity afterward",
+                "D) Old age, as compensation for decline"
+            ],
+            answer: "B",
+            explanation: "Brain plasticity is highest during early childhood when rapid neural development and synapse formation occur. This is when experiences have the strongest influence on brain architecture. However, the brain maintains some plasticity throughout life - we can continue learning, forming new memories, and recovering from injuries even in adulthood, though not as easily as in childhood. It's not limited to critical periods only (too rigid), not highest in adulthood (decreases with age), and while older brains do show compensatory mechanisms, overall plasticity decreases rather than increases with age."
+        },
+        {
+            title: "Nature vs Nurture: An Integration",
+            concept: "Modern developmental psychology rejects the <strong>nature vs nurture</strong> debate as a false dichotomy. Instead, development results from continuous <strong>gene-environment interaction</strong>. Genes provide predispositions, but environment determines which genetic potentials are expressed. Nature and nurture are inseparable and constantly influence each other.",
+            plain: "The old argument 'Is it genes or environment?' is silly - it's BOTH, working together constantly. Your genes give you potential, but experiences determine whether that potential is realized. They're so intertwined you can't separate them - like asking if a cake's taste comes from ingredients or baking. You need both!",
+            example: "Musical talent: Genes might give you perfect pitch potential and auditory processing advantages. But without musical exposure and practice (environment), that genetic potential stays unexpressed. Conversely, tons of music lessons (environment) can't create perfect pitch without the genetic predisposition. Real musical ability emerges from genes AND environment interacting.",
+            question: "The modern understanding of nature vs nurture is:",
+            options: [
+                "A) Nature (genes) is more important than nurture (environment)",
+                "B) Nurture (environment) is more important than nature (genes)",
+                "C) They are separate factors that add together",
+                "D) They continuously interact and cannot be separated"
+            ],
+            answer: "D",
+            explanation: "Contemporary developmental science recognizes that genes and environment are inextricably linked in a dynamic, bidirectional relationship. Genes influence how individuals respond to environments (gene-environment correlation), and environmental experiences actually change gene expression (epigenetics). It's not about which is more important or adding separate contributions - they're fundamentally intertwined. Every developmental outcome emerges from this continuous interaction, making the nature-versus-nurture question obsolete. The modern question is 'HOW do genes and environment interact?' not 'which matters more?'"
+        },
+        {
+            title: "Summary and Integration",
+            concept: "Developmental psychology reveals that human development is: <strong>Multifaceted</strong> (cognitive, social, emotional, physical), <strong>Continuous yet stage-like</strong>, <strong>Influenced by biology and environment</strong>, <strong>Shaped by social/cultural context</strong>, and <strong>Variable yet patterned</strong>. Understanding development helps us support children's growth and optimize learning environments.",
+            plain: "The big picture: Kids develop in multiple areas at once. Development has patterns but every child is unique. Both genes and experiences matter. Culture and social relationships are crucial. There are general stages but lots of individual differences. Knowing all this helps us support kids better - at home, in schools, everywhere.",
+            example: "A 7-year-old struggling in school might benefit from: recognizing they're in concrete operations stage (Piaget - use hands-on materials), pairing with a peer tutor (Vygotsky - ZPD and scaffolding), ensuring secure attachment at home (Bowlby - emotional foundation), and acknowledging their unique developmental timeline (individual differences). Multiple theories working together for one child.",
+            question: "The MOST important insight from developmental psychology is:",
+            options: [
+                "A) All children develop at exactly the same rate",
+                "B) Only genes matter for development",
+                "C) Development is complex, involving biology, individual exploration, and social/cultural factors working together",
+                "D) Children are just small adults who know less"
+            ],
+            answer: "C",
+            explanation: "The fundamental insight of modern developmental psychology is that development is multifaceted and emerges from complex interactions between biological predispositions, individual active construction of knowledge, social relationships, and cultural context. No single factor or theory explains everything. Children aren't miniature adults (Piaget's key insight), genes alone don't determine outcomes (environment matters), and development shows both universal patterns and individual variation. This integrated, complex view - recognizing biological, psychological, and social factors all working together - represents the field's most important contribution to understanding human development."
+        }
+    ];
+
+    let currentSlide = 0;
+
+    function renderSlide(index) {
+        const slide = slides[index];
+        const content = `
+            <div class="slide active">
+                <h1>${slide.title}</h1>
+                
+                <div class="concept">
+                    <h3>📚 Core Concept</h3>
+                    <p>${slide.concept}</p>
+                </div>
+                
+                <div class="plain-english">
+                    <h3>💡 In Plain English</h3>
+                    <p>${slide.plain}</p>
+                </div>
+                
+                <div class="example">
+                    <h3>🌍 Real-World Example</h3>
+                    <p>${slide.example}</p>
+                </div>
+                
+                <div class="mcq-container">
+                    <div class="mcq-question">${slide.question}</div>
+                    <ul class="mcq-options">
+                        ${slide.options.map(opt => `<li>${opt}</li>`).join('')}
+                    </ul>
+                    <button class="show-answer-btn" onclick="revealAnswer(${index})">Show Answer</button>
+                    <div class="answer-reveal" id="answer${index}">
+                        <div class="correct-answer">✓ Correct Answer: ${slide.answer}</div>
+                        <div class="explanation">${slide.explanation}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('slideContent').innerHTML = content;
+        document.getElementById('slideCounter').textContent = `${index + 1} / ${slides.length}`;
+        
+        const progress = ((index + 1) / slides.length) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+        
+        document.getElementById('prevBtn').disabled = index === 0;
+        document.getElementById('nextBtn').disabled = index === slides.length - 1;
+        
+        window.scrollTo(0, 0);
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        if (currentSlide < 0) currentSlide = 0;
+        if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+        renderSlide(currentSlide);
+    }
+
+    function revealAnswer(slideIndex) {
+        const answer = document.getElementById('answer' + slideIndex);
+        answer.classList.add('show');
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowRight') changeSlide(1);
+        if (event.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // Initialize first slide
+    renderSlide(0);
+</script>
+```
+
+</body>
+</html>
